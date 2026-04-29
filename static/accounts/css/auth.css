@@ -1,0 +1,20 @@
+body {
+    font-family: Vazirmatn, sans-serif;
+}
+
+.card label {
+    font-weight: 600;
+}
+
+input {
+    border-radius: 8px !important;
+    padding: 10px !important;
+}
+
+button {
+    border-radius: 10px !important;
+}
+
+a {
+    text-decoration: none;
+}
