@@ -21,8 +21,8 @@ class CustomUserAdmin(UserAdmin):
         (None, {'fields': ('mobile', 'birth_date', 'national_code', 'address', 'mobile_verified')}),
     )
 
-    list_display = ('username', 'email', 'first_name', 'last_name', 'mobile', 'mobile_verified')
-    list_display_links = ('username', 'first_name', 'last_name')
+    list_display = ('id', 'username', 'email', 'first_name', 'last_name', 'mobile', 'mobile_verified')
+    list_display_links = ('id', 'username', 'first_name', 'last_name')
     list_filter = ('mobile_verified', 'is_staff', 'is_superuser', 'is_active')
     search_fields = ('username', 'email', 'mobile')
     ordering = ('username',)
