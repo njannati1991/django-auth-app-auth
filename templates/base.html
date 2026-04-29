@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Athu Project{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- main css -->
+    <link rel="stylesheet" href="{% static 'base/css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">Auth Project</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar">
+            <!-- me-auto در LTR منو را سمت چپ نگه می‌دارد و بقیه را به راست هل می‌دهد -->
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Articles</a></li>
+            </ul>
+            <ul class="navbar-nav ms-auto"> <!-- ms-auto برای چسباندن ورود/خروج به سمت راست -->
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><span class="nav-link">Hello {{ user.username }} !</span></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Logout</a></li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href= "#">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Sign Up</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- main content -->
+<div class="container mt-4">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+
+<!-- footer -->
+<footer class="text-center mt-5 mb-3 text-muted">
+    Auth Project - Django Project
+</footer>
+
+
+<!-- bootstrap js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>
