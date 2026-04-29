@@ -2,7 +2,7 @@ from django.shortcuts import redirect, render
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from accounts.forms import SignUpForm
-from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
 from django.views.generic import CreateView, TemplateView, UpdateView
 from django.contrib.auth import get_user_model
 
@@ -57,4 +57,9 @@ class EditProfiledView(LoginRequiredMixin, UpdateView):
 
     def get_object(self):
         return self.request.user
+    
+
+class EditPasswordView(LoginRequiredMixin, PasswordChangeView):
+    template_name = 'accounts/edit_password.html'
+    success_url = reverse_lazy('dashboard')
 

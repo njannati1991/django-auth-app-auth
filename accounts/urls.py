@@ -6,6 +6,7 @@ from .views import (
     SignInView, 
     DashboardView,
     EditProfiledView,
+    EditPasswordView,
 )
 
 
@@ -17,5 +18,6 @@ urlpatterns = [
 
     path('dashboard/', DashboardView.as_view(), name='dashboard'),
     path('dashboard/edit/profile', EditProfiledView.as_view(), name='edit-profile'),
+    path('dashboard/edit/password', EditPasswordView.as_view(), name='edit-password'),
 
 ]
