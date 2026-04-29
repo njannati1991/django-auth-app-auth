@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
 from accounts.forms import SignUpForm
 from django.contrib.auth.views import LoginView, LogoutView
 from django.views.generic import CreateView, TemplateView
@@ -19,4 +20,18 @@ class SignUpView(CreateView):
     model = User
     form_class = SignUpForm
     template_name = 'accounts/signup.html'
-    success_url = '/'
+    success_url = 'home'
+
+
+
+class SignInView(LoginView):
+    template_name = 'accounts/signin.html'
+
+    def get_success_url(self):
+        return reverse_lazy('home')
+    
+
+class SignOutView(LogoutView):
+    next_page = 'home'
+
+    

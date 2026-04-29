@@ -17,6 +17,13 @@
     {% block extra_css %}{% endblock %}
 </head>
 
+<script>
+document.querySelectorAll("input").forEach(function(el){
+    el.classList.add("form-control");
+});
+</script>
+
+
 <body>
 
 <!-- navbar -->
@@ -35,9 +42,13 @@
             <ul class="navbar-nav ms-auto"> <!-- ms-auto برای چسباندن ورود/خروج به سمت راست -->
                 {% if user.is_authenticated %}
                     <li class="nav-item"><span class="nav-link">Hello {{ user.username }} !</span></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Logout</a></li>
+                    <form action="{% url 'signout' %}" method="post">
+                        {% csrf_token %}
+                        <li class="nav-item"><button class="nav-link btn btn-link" type="submit">Sign Out</button><git/li>
+                    </form>
+                    
                 {% else %}
-                    <li class="nav-item"><a class="nav-link" href= "#">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href= "{% url 'signin' %}">Sign In</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Sign Up</a></li>
                 {% endif %}
             </ul>
