@@ -1,4 +1,5 @@
 from django.shortcuts import redirect, render
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from accounts.forms import SignUpForm
 from django.contrib.auth.views import LoginView, LogoutView
@@ -31,7 +32,9 @@ class SignInView(LoginView):
         return reverse_lazy('home')
     
 
-class SignOutView(LogoutView):
+class SignOutView(LoginRequiredMixin, LogoutView):
     next_page = 'home'
 
-    
+
+
+

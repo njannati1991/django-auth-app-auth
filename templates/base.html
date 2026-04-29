@@ -17,11 +17,7 @@
     {% block extra_css %}{% endblock %}
 </head>
 
-<script>
-document.querySelectorAll("input").forEach(function(el){
-    el.classList.add("form-control");
-});
-</script>
+
 
 
 <body>
@@ -77,5 +73,11 @@ document.querySelectorAll("input").forEach(function(el){
 
 {% block extra_js %}{% endblock %}
 
+
+    <script>
+    document.querySelectorAll("input").forEach(function(el){
+        el.classList.add("form-control");
+    });
+    </script>
 </body>
 </html>
