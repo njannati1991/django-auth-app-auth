@@ -2,7 +2,16 @@ from django.shortcuts import redirect, render
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from accounts.forms import SignUpForm
-from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
+from django.contrib.auth.views import (
+    LoginView, 
+    LogoutView, 
+    PasswordChangeView, 
+    PasswordResetView,
+    PasswordResetConfirmView,
+    PasswordResetDoneView,
+    PasswordResetCompleteView,
+
+)
 from django.views.generic import CreateView, TemplateView, UpdateView
 from django.contrib.auth import get_user_model
 
@@ -62,4 +71,24 @@ class EditProfiledView(LoginRequiredMixin, UpdateView):
 class EditPasswordView(LoginRequiredMixin, PasswordChangeView):
     template_name = 'accounts/edit_password.html'
     success_url = reverse_lazy('dashboard')
+
+
+
+class PasswordResetdByEmailView(PasswordResetView):
+    template_name = 'accounts/password_reset_by_email.html'
+    email_template_name = 'accounts/password_reset_email.html'
+    success_url = reverse_lazy('password_reset_done_by_email')
+
+class PasswordResetDoneByEmailView(PasswordResetDoneView):
+    template_name = 'accounts/password_reset_done_by_email.html'
+
+
+class PasswordResetConfirmByEmailView(PasswordResetConfirmView):
+
+    template_name = 'accounts/password_reset_confirm_by_email.html'
+    success_url = reverse_lazy('password_reset_complete_by_email')
+
+
+class PasswordResetCompletByEmailView(PasswordResetCompleteView):
+    template_name = 'accounts/password_reset_complet_by_email.html'
 
